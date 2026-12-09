@@ -6,7 +6,7 @@ import { habilidades } from '../data/habilidades.js'
 export default function Habilidades() {
   return (
     <Secao id="habilidades" titulo="Habilidades e tecnologias">
-      <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {habilidades.map((h, i) => (
           <Revelar key={h.nome} atraso={i * 120} className="flex">
           <div className="cartao w-full flex flex-col border-t-2 border-azul pt-4">

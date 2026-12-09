@@ -10,8 +10,8 @@
   --color-azul-forte: #0047ff;
   --color-texto: #ffffff;
   --color-suave: #a9bccd;
-  --font-titulo: 'Anton', Impact, sans-serif;
-  --font-corpo: 'Rajdhani', system-ui, sans-serif;
+  --font-titulo: 'Exo 2', system-ui, sans-serif;
+  --font-corpo: 'Exo 2', system-ui, sans-serif;
 }
 
 @layer base {
@@ -21,10 +21,10 @@
     color: var(--color-texto);
     font-family: var(--font-corpo);
     font-size: 1.125rem;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.55;
   }
-  h1, h2 { font-family: var(--font-titulo); font-weight: 400; line-height: 1.15; }
+  h1, h2 { font-family: var(--font-titulo); font-weight: 800; line-height: 1.15; }
   :focus-visible { outline: 2px solid var(--color-azul-claro); outline-offset: 3px; }
 }
 

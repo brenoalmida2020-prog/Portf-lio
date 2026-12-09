@@ -5,4 +5,6 @@ export const habilidades = [
   { nome: 'Node.js', descricao: 'APIs simples e scripts back-end para complementar as aplicações front-end.', tags: ['Node.js', 'Express', 'REST API', 'npm'] },
   { nome: 'Ferramentas', descricao: 'Versionamento, deploy e produtividade no desenvolvimento.', tags: ['Git', 'GitHub', 'Vercel', 'VS Code'] },
   { nome: 'UI & Design', descricao: 'Interfaces com foco em UX, acessibilidade e responsividade.', tags: ['Figma', 'Landing Pages', 'Portfólios', 'Mobile First'] },
+  { nome: 'Java', descricao: 'Conhecimento básico em desenvolvimento back-end com Java.', tags: ['Java', 'Back-end', 'NetBeans'] },
+  { nome: 'MySQL', descricao: 'Conhecimento básico em banco de dados: modelagem e consultas SQL.', tags: ['MySQL', 'SQL', 'DER', 'phpMyAdmin'] },
 ]
