@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Identidade Btech: altere as cores e fontes aqui */
+@theme {
+  --color-fundo: #000000;
+  --color-painel: #050d16;
+  --color-linha: #12344d;
+  --color-azul: #00a2ff;
+  --color-azul-claro: #2ec5ff;
+  --color-azul-forte: #0047ff;
+  --color-texto: #ffffff;
+  --color-suave: #a9bccd;
+  --font-titulo: 'Anton', Impact, sans-serif;
+  --font-corpo: 'Rajdhani', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-family: var(--font-corpo);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  h1, h2 { font-family: var(--font-titulo); font-weight: 400; line-height: 1.15; }
+  :focus-visible { outline: 2px solid var(--color-azul-claro); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Introdução */
+.intro {
+  position: fixed; inset: 0; z-index: 100; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--color-fundo);
+  animation: sair 0.5s ease 2.1s forwards;
+}
+.intro:focus-visible { outline: none; }
+.intro-simbolo { animation: surgir 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.intro-nome { animation: surgir 0.8s ease 0.35s both; }
+.intro-frase { animation: surgir 0.8s ease 0.7s both; }
+.intro-barra {
+  width: 12rem; height: 3px; transform-origin: left;
+  background: linear-gradient(90deg, var(--color-azul-claro), var(--color-azul-forte));
+  animation: carregar 1.9s ease-in-out 0.2s both;
+}
+@keyframes surgir { from { opacity: 0; transform: translateY(18px) scale(0.92); } }
+@keyframes carregar { from { transform: scaleX(0); } }
+@keyframes sair { to { opacity: 0; } }
+
+/* Grade de hexágonos: luz correndo pelas bordas e nós pulsando */
+.hex-luz {
+  stroke: var(--color-azul); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  animation: correr 6s linear infinite;
+}
+.hex-no { animation: pulsar 2.4s ease-in-out infinite; }
+@keyframes correr { to { stroke-dashoffset: -100; } }
+@keyframes pulsar { 50% { opacity: 0.25; } }
+
+/* Grades de cartões */
+.revelar { opacity: 0; translate: 0 32px; transition: opacity 0.6s ease, translate 0.6s ease; }
+.revelar.visivel { opacity: 1; translate: 0 0; }
+.cartao { transition: translate 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.cartao:hover { translate: 0 -6px; border-color: var(--color-azul); box-shadow: 0 12px 36px -12px rgb(0 162 255 / 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .hex-luz { display: none; }
+  .revelar { opacity: 1; translate: none; }
+}
