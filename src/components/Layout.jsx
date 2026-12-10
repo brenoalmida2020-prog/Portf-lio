@@ -4,10 +4,12 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const alvo = hash && document.getElementById(hash.slice(1))
+    if (alvo) alvo.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <>

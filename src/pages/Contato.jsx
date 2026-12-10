@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa'
 import CabecalhoPagina from '../components/CabecalhoPagina.jsx'
 import { servicos } from '../data/servicos.js'
@@ -64,6 +64,9 @@ export default function Contato() {
             ))}
           </ul>
           <p className="mt-6 break-all text-suave">{contato.email}</p>
+          <Link to="/servicos#duvidas" className="mt-6 inline-block font-bold text-azul-claro underline-offset-4 hover:underline">
+            Veja as dúvidas frequentes
+          </Link>
         </div>
       </section>
     </>

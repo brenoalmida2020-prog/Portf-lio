@@ -4,6 +4,7 @@ import CabecalhoPagina from '../components/CabecalhoPagina.jsx'
 import Secao from '../components/Secao.jsx'
 import Revelar from '../components/Revelar.jsx'
 import Tags from '../components/Tags.jsx'
+import Faq from '../components/Faq.jsx'
 import ChamadaFinal from '../components/ChamadaFinal.jsx'
 import { servicos } from '../data/servicos.js'
 import { pacotes } from '../data/pacotes.js'
@@ -64,6 +65,8 @@ export default function Servicos() {
           </div>
         </Secao>
       </div>
+
+      <Faq />
 
       <ChamadaFinal />
     </>
