@@ -1,13 +1,12 @@
 import { useCallback, useState } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Intro from './components/Intro.jsx'
-import Header from './components/Header.jsx'
-import Hero from './components/Hero.jsx'
-import Servicos from './components/Servicos.jsx'
-import Habilidades from './components/Habilidades.jsx'
-import Projetos from './components/Projetos.jsx'
-import Experiencia from './components/Experiencia.jsx'
-import Contato from './components/Contato.jsx'
-import Footer from './components/Footer.jsx'
+import Layout from './components/Layout.jsx'
+import Inicio from './pages/Inicio.jsx'
+import Servicos from './pages/Servicos.jsx'
+import Portfolio from './pages/Portfolio.jsx'
+import Sobre from './pages/Sobre.jsx'
+import Contato from './pages/Contato.jsx'
 
 // A introdução aparece uma vez por visita e é pulada se o sistema pedir menos animação
 function deveMostrarIntro() {
@@ -17,6 +16,15 @@ function deveMostrarIntro() {
   } catch {
     return true
   }
+}
+
+function NaoEncontrada() {
+  return (
+    <div className="mx-auto max-w-6xl px-5 pt-44 pb-32 sm:px-8">
+      <h1 className="text-5xl">Página não encontrada</h1>
+      <p className="mt-4 text-suave">O endereço não existe. Use o menu para voltar ao site.</p>
+    </div>
+  )
 }
 
 export default function App() {
@@ -35,16 +43,18 @@ export default function App() {
     <>
       {intro && <Intro aoTerminar={terminar} />}
       <div inert={intro}>
-      <Header />
-      <main>
-        <Hero />
-        <Servicos />
-        <Habilidades />
-        <Projetos />
-        <Experiencia />
-        <Contato />
-      </main>
-      <Footer />
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Inicio />} />
+              <Route path="servicos" element={<Servicos />} />
+              <Route path="portfolio" element={<Portfolio />} />
+              <Route path="sobre" element={<Sobre />} />
+              <Route path="contato" element={<Contato />} />
+              <Route path="*" element={<NaoEncontrada />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
       </div>
     </>
   )

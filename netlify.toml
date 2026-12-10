@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Faz as páginas (/portfolio, /sobre...) funcionarem ao abrir o link direto
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

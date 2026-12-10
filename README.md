@@ -16,7 +16,9 @@ Precisa do Node.js 22 ou mais novo.
 - Via arrastar e soltar: envie a pasta dist/ (não o projeto inteiro).
 
 ## Onde editar
-- Textos e links: src/data/ (o texto de apresentação fica em src/components/Hero.jsx)
-- Seções: src/components/
+- Textos, serviços, projetos e links: src/data/
+- Páginas: src/pages/ (Início, Serviços, Portfólio, Sobre, Contato)
+- Peças reutilizáveis: src/components/
+- Prints dos projetos: coloque em public/projetos/ e informe em src/data/projetos.js
 - Cores e fontes: src/index.css
 - Logo: src/assets/
